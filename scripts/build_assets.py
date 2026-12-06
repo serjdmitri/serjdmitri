@@ -478,6 +478,38 @@ def build_jarvis_card():
     write("card-jarvis.svg", body, W, H, "JARVIS", "My own AI-powered personal assistant, Relay.", css)
 
 
+# --------------------------------------------------------------------------- tech stack
+
+
+STACK = [
+    ("LANGUAGES", [("C++", "#659ad2"), ("Python", "#ffd43b"), ("Java", "#e76f00"),
+                   ("JavaScript", "#f7df1e"), ("HTML", "#e44d26"), ("CSS", "#2965f1")]),
+    ("TOOLS & PLATFORMS", [("Git", "#f05032"), ("GitHub", "#e8edff"), ("VS Code", "#3b9cf0"),
+                           ("Linux", "#fcc624"), ("macOS", "#aab4d4")]),
+]
+
+
+def build_stack():
+    W, y = 960, 0
+    L = Layer()
+    for label, items in STACK:
+        L.text(0, y, label, 1, GREEN_DIM)
+        y += 28
+        x = 0
+        for name, col in items:
+            w = 16 + 12 + 10 + 16 * len(name) + 16
+            if x + w > W:
+                x, y = 0, y + 52
+            notched(L, x, y, w, 40, CARD_EDGE, 4)
+            notched(L, x + 2, y + 2, w - 4, 36, CARD, 4)
+            L.rect(x + 16, y + 14, 12, 12, col)
+            L.text(x + 38, y + 4, name, 2, INK)
+            x += w + 12
+        y += 68
+    write("stack.svg", L.svg(), W, y - 12, "Tech stack",
+          "Languages: C++, Python, Java, JavaScript, HTML, CSS. Tools: Git, GitHub, VS Code, Linux, macOS.")
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     build_header()
@@ -487,6 +519,7 @@ if __name__ == "__main__":
     ]:
         build_section(slug, label)
     build_portrait()
+    build_stack()
     build_jarvis_card()
     build_card(
         "eyes-for-agents", "eyes-for-agents",

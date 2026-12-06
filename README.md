@@ -34,13 +34,7 @@ I'm a high school developer interested in building technology that combines **ar
 
 <img src="./assets/section-stack.svg" width="100%" alt="Tech Stack" />
 
-**Languages**
-
-`C++` · `Python` · `Java` · `JavaScript` · `HTML` · `CSS`
-
-**Tools & Platforms**
-
-`Git` · `GitHub` · `VS Code` · `Linux` · `macOS`
+<img src="./assets/stack.svg" width="100%" alt="Tech stack. Languages: C++, Python, Java, JavaScript, HTML, CSS. Tools and platforms: Git, GitHub, VS Code, Linux, macOS." />
 
 <img src="./assets/section-projects.svg" width="100%" alt="Projects" />
 
